@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Rápido de Lead — Crozariol Consultoria</title>
+<style>
+  :root {
+    --navy: #0054A6;
+    --cyan: #2BBAD9;
+    --charcoal: #0E0E0F;
+    --paper: #F7F8FA;
+    --line: #DCE1E8;
+    --ok: #1E8F5F;
+    --warn: #C97A1F;
+    --low: #A63D3D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--charcoal);
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header {
+    margin-bottom: 32px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    font-weight: 800;
+  }
+  .sub {
+    color: #4A5568;
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  form {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px;
+    margin-top: 28px;
+  }
+  .field { margin-bottom: 20px; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--charcoal);
+  }
+  input[type="text"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 14.5px;
+    font-family: inherit;
+    background: var(--paper);
+    color: var(--charcoal);
+  }
+  input[type="text"]:focus, select:focus {
+    outline: 2px solid var(--cyan);
+    outline-offset: 1px;
+    background: #fff;
+  }
+  .row { display: flex; gap: 16px; }
+  .row .field { flex: 1; }
+  button {
+    margin-top: 8px;
+    width: 100%;
+    padding: 13px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover { background: #00458c; }
+  button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  #result {
+    margin-top: 24px;
+    border-radius: 10px;
+    padding: 24px;
+    display: none;
+  }
+  #result.show { display: block; }
+  .verdict {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .verdict.alta { background: #E4F5EC; color: var(--ok); }
+  .verdict.media { background: #FBEEDD; color: var(--warn); }
+  .verdict.baixa { background: #F6E5E5; color: var(--low); }
+  #result h2 { font-size: 19px; margin: 0 0 12px; }
+  #result p { font-size: 14px; line-height: 1.6; margin: 0 0 10px; color: #2D3748; }
+  #result ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: #2D3748; }
+  .score-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #718096;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+  footer {
+    margin-top: 40px;
+    font-size: 12.5px;
+    color: #A0AEC0;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Crozariol Consultoria</div>
+    <h1>Diagnóstico Rápido de Lead</h1>
+    <p class="sub">Ferramenta de triagem para prospecção de PMEs. Preenche os dados do lead e recebe uma leitura rápida de aderência ao nicho antes de investir tempo em contato.</p>
+  </header>
+
+  <form id="leadForm">
+    <div class="field">
+      <label for="empresa">Nome da empresa</label>
+      <input type="text" id="empresa" placeholder="Ex.: Clínica Vitalis" required>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="setor">Setor</label>
+        <select id="setor">
+          <option value="saude">Saúde</option>
+          <option value="logistica">Logística</option>
+          <option value="seguradora">Seguradora regional</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="porte">Porte estimado</label>
+        <select id="porte">
+          <option value="micro">Até 10 funcionários</option>
+          <option value="pequena" selected>11 a 50 funcionários</option>
+          <option value="media">51 a 200 funcionários</option>
+          <option value="grande">Acima de 200 funcionários</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="dor">Dor relatada ou observada (opcional)</label>
+      <input type="text" id="dor" placeholder="Ex.: reclamações recorrentes de atendimento, SAC sem padrão">
+    </div>
+
+    <div class="field">
+      <label for="canal">Como o lead chegou até você</label>
+      <select id="canal">
+        <option value="indicacao">Indicação</option>
+        <option value="linkedin">Conteúdo no LinkedIn</option>
+        <option value="prospeccao">Prospecção ativa</option>
+        <option value="inbound">Contato via site</option>
+      </select>
+    </div>
+
+    <button type="submit">Gerar diagnóstico</button>
+  </form>
+
+  <div id="result"></div>
+
+  <footer>Protótipo de uso interno — Crozariol Consultoria</footer>
+</div>
+
+<script>
+const NICHOS_PRIORITARIOS = {
+  saude: { peso: 3, label: "Saúde" },
+  logistica: { peso: 3, label: "Logística" },
+  seguradora: { peso: 3, label: "Seguradora regional" },
+  outro: { peso: 1, label: "Outro" }
+};
+
+const PORTE_PESO = {
+  micro: 1,
+  pequena: 3,
+  media: 3,
+  grande: 2
+};
+
+const CANAL_PESO = {
+  indicacao: 3,
+  linkedin: 2,
+  prospeccao: 1,
+  inbound: 3
+};
+
+document.getElementById('leadForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const empresa = document.getElementById('empresa').value.trim();
+  const setorKey = document.getElementById('setor').value;
+  const porteKey = document.getElementById('porte').value;
+  const dor = document.getElementById('dor').value.trim();
+  const canalKey = document.getElementById('canal').value;
+
+  const setor = NICHOS_PRIORITARIOS[setorKey];
+  const score = setor.peso + PORTE_PESO[porteKey] + CANAL_PESO[canalKey] + (dor ? 1 : 0);
+  const maxScore = 10;
+
+  let verdictClass, verdictLabel, recomendacao, proximosPassos;
+
+  if (score >= 8) {
+    verdictClass = 'alta';
+    verdictLabel = 'Alta aderência';
+    recomendacao = `${empresa} está dentro do nicho prioritário e no porte ideal para o Diagnóstico Rápido de CX. Prioriza contato direto.`;
+    proximosPassos = [
+      'Enviar o Diagnóstico Rápido de CX como abertura',
+      'Agendar conversa em até 3 dias úteis',
+      dor ? 'Usar a dor relatada como gancho direto na abordagem' : 'Levantar a dor específica na primeira conversa'
+    ];
+  } else if (score >= 5) {
+    verdictClass = 'media';
+    verdictLabel = 'Aderência média';
+    recomendacao = `${empresa} tem potencial, mas não bate 100% com os critérios de priorização. Vale nutrir antes de investir tempo pesado.`;
+    proximosPassos = [
+      'Adicionar à lista de nutrição via conteúdo no LinkedIn',
+      'Confirmar porte real antes de qualquer proposta',
+      'Reavaliar em 30 dias'
+    ];
+  } else {
+    verdictClass = 'baixa';
+    verdictLabel = 'Baixa aderência';
+    recomendacao = `${empresa} foge do foco atual de nicho ou porte. Não é prioridade agora.`;
+    proximosPassos = [
+      'Não investir tempo de prospecção ativa',
+      'Manter só em lista passiva de conteúdo, se já seguir o LinkedIn'
+    ];
+  }
+
+  const resultDiv = document.getElementById('result');
+  resultDiv.className = 'show';
+  resultDiv.style.background = verdictClass === 'alta' ? '#F4FBF7' : verdictClass === 'media' ? '#FEF9F2' : '#FBF3F3';
+  resultDiv.style.border = '1px solid ' + (verdictClass === 'alta' ? '#C8E9D6' : verdictClass === 'media' ? '#F3DDBB' : '#EBCCCC');
+
+  resultDiv.innerHTML = `
+    <span class="verdict ${verdictClass}">${verdictLabel}</span>
+    <h2>${empresa}</h2>
+    <p>${recomendacao}</p>
+    <ul>${proximosPassos.map(p => `<li>${p}</li>`).join('')}</ul>
+    <div class="score-line">
+      <span>Setor: ${setor.label}</span>
+      <span>Pontuação: ${score}/${maxScore}</span>
+    </div>
+  `;
+
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+</script>
+</body>
+</html>
